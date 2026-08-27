@@ -36,3 +36,9 @@ ln -sf dotfiles/terminal/kitty ~/.config/kitty
 - **文档语言**：文档和 commit message 使用中文
 - **平台**：macOS，包管理器为 Homebrew（路径 `/opt/homebrew`）
 - **字体**：ComicShannsMono Nerd Font（shell 和终端配置统一使用）
+
+## Development Rules
+
+- Do not implement the features which were not requested.
+- Do not build abstractions for a single use case.
+- Do not write defensive code for the scenarios that cannot happen.
