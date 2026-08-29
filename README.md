@@ -62,6 +62,10 @@ ln -sf dotfiles/ai/CLAUDE.md ~/.claude/CLAUDE.md
 # 他们可以打开 iTerm2 或者 Terminal 来直接导入配置
 ```
 
+## editor-theme
+
+收集一些常用 editor 的好看的 theme
+
 ## 总结
 
 使用软连接统一管理起来后，修改与查看配置文件就变得非常方便了，
