@@ -33,4 +33,10 @@
 - 编码必须便于 AI Agent 持续维护，也便于人类阅读。
 - 主动适用 Sub Agent 和合适的 Skills 来解决问题。
 
+## Development Rules
+
+- Do not implement the features which were not requested.
+- Do not build abstractions for a single use case.
+- Do not write defensive code for the scenarios that cannot happen.
+
 @RTK.md
