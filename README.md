@@ -56,6 +56,8 @@ ln -sf dotfiles/git/gitconfig ~/.gitconfig
 
 ln -sf dotfiles/terminal/kitty ~/.config/kitty
 
+ln -sf dotfiles/terminal/ghostty ~/.config/ghostty
+
 ln -sf dotfiles/ai/CLAUDE.md ~/.claude/CLAUDE.md
 
 # iTerm2.json 是 iTerm2 的配置文件；Terminal.terminal 是 macOS Terminal 的配置文件（包含配色、字体等）
@@ -65,6 +67,8 @@ ln -sf dotfiles/ai/CLAUDE.md ~/.claude/CLAUDE.md
 ## editor-theme
 
 收集一些常用 editor 的好看的 theme
+
+- typora: 把主题资源文件复制到 `$HOME/Library/Application Support/abnerworks.Typora/themes/` 目录下
 
 ## 总结
 
