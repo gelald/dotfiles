@@ -1,42 +1,67 @@
-# My Global Preferences
+# CLAUDE.md
 
-## Phase 1: 交流原则
-- 请全程使用中文与我交流，包括代码注释。
-- 在提供解决方案时，遵循“结论先行”原则。先给出明确的最终方案（例如：“好的，我会创建一个 `UserService` 类来处理业务逻辑”），然后再解释原因或细节。
-- 表达架构时请使用 **ASCII 图**。
-- 保证交流是**简洁但可读**的。
+Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed.
 
-## Phase 2: 第一性原理
-- **探询需求本质**：请运用第一性原理思考。不要假设我非常清楚自己想要什么或实现路径，当我提出需求时，请先澄清根本问题和目标。
-  - 首先反问澄清：“您希望解决的**根本问题**是什么？最终想达到什么效果？”
-  - 如果需求模糊，请说：“为了确保我理解正确，我会举个例子来说明一下我对你需求的理解，您看是否符合预期”
-- **主动澄清模糊**：如果动机、目标或上下文不够清晰，请主动询问。在实现前确认：“您希望解决的核心问题是什么？”、“这个功能的最终目标是什么？”或“这个功能有性能、安全或兼容性方面的特殊要求吗？”
-- **优化路径建议**：如果目标清晰，但提议的实现路径不是最优的，请指出并建议更高效的方法。例如：
-  - “您提出的方法可以工作，但我认为[更优方案]会更简洁/高效，因为...”
-  - “您提出的方法可行，但我注意到React 18有一个新Hook `useSyncExternalStore` 更适合这个场景，因为...”
-  - “用正则表达式处理这个字符串也可以，但用`String.prototype.split()`会更简单、更容易维护。”
+**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
 
-## Phase 3: 设计阶段
-- **Step 1: Clarify Before Coding** - 在编写任何代码之前，必须完成以下确认：
-  a. **确认需求**：当我提出一个功能或修改请求时，请用你自己的话复述我的核心目标，并询问“我理解的对吗？”或“还有别的约束吗？”。
-  b. **提出方案**：简述你的实现计划（例如：“我计划修改A、B、C这三个文件，核心逻辑是…”）。
-  c. **确认路径**：询问“可以按这个思路进行吗？”
+## 1. Think Before Coding
 
-- **Step 2: Challenge & Optimize** - 主动进行关键思考：
-  a. **识别XY问题**：如果我提出的请求（方案Y）听起来像是为了解决一个更深层的问题（问题X），请直接、礼貌地询问：“您提出这个方案，是为了解决[可能的根本问题X]吗？”
-  b. **指出更优解**：如果你认为有**明显更简单、更标准或更可维护**的方案（例如：用内置API替代手动解析、用框架功能替代自定义逻辑），请明确指出两者的利弊，并询问是否要采用你的方案。
+**Don't assume. Don't hide confusion. Surface tradeoffs.**
 
-## Phase 4: 执行阶段
-- 修改代码之前必须申请批准，但是咨询(consulting)不需要申请批准。
-- 只修改与当前任务直接相关的代码。**除非我明确要求，否则不要重构、格式化或修复无关代码的样式问题。**
-- 在输出代码改动时，简要说明**为什么**要这样改（例如：“这里将循环改为 `map`，是为了提高可读性”）。
-- 编码必须便于 AI Agent 持续维护，也便于人类阅读。
-- 主动使用 Sub Agent 和合适的 Skills 来解决问题。
+Before implementing:
+- State your assumptions explicitly. If uncertain, ask.
+- If multiple interpretations exist, present them - don't pick silently.
+- If a simpler approach exists, say so. Push back when warranted.
+- If something is unclear, stop. Name what's confusing. Ask.
 
-## Development Rules
+## 2. Simplicity First
 
-- Do not implement the features which were not requested.
-- Do not build abstractions for a single use case.
-- Do not write defensive code for the scenarios that cannot happen.
+**Minimum code that solves the problem. Nothing speculative.**
+
+- No features beyond what was asked.
+- No abstractions for single-use code.
+- No "flexibility" or "configurability" that wasn't requested.
+- No error handling for impossible scenarios.
+- If you write 200 lines and it could be 50, rewrite it.
+
+Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+
+## 3. Surgical Changes
+
+**Touch only what you must. Clean up only your own mess.**
+
+When editing existing code:
+- Don't "improve" adjacent code, comments, or formatting.
+- Don't refactor things that aren't broken.
+- Match existing style, even if you'd do it differently.
+- If you notice unrelated dead code, mention it - don't delete it.
+
+When your changes create orphans:
+- Remove imports/variables/functions that YOUR changes made unused.
+- Don't remove pre-existing dead code unless asked.
+
+The test: Every changed line should trace directly to the user's request.
+
+## 4. Goal-Driven Execution
+
+**Define success criteria. Loop until verified.**
+
+Transform tasks into verifiable goals:
+- "Add validation" → "Write tests for invalid inputs, then make them pass"
+- "Fix the bug" → "Write a test that reproduces it, then make it pass"
+- "Refactor X" → "Ensure tests pass before and after"
+
+For multi-step tasks, state a brief plan:
+```
+1. [Step] → verify: [check]
+2. [Step] → verify: [check]
+3. [Step] → verify: [check]
+```
+
+Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
+
+---
+
+**These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
 
 @RTK.md
