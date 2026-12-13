@@ -6,7 +6,8 @@
 # View options: ghostty +show-config --default --docs
 
 # --- Typography ---
-font-family = "Maple Mono NF"
+# font-family = "Maple Mono NF"
+font-family = "OpenMono Nerd"
 font-size = 14
 font-thicken = true
 adjust-cell-height = 2
